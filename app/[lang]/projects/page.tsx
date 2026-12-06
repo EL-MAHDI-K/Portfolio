@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { href, t, type L, type Lang } from "@/lib/i18n";
 import { alternates } from "@/lib/site";
 import { ui } from "@/content/dictionary";
-import { kindLabel, projects } from "@/content/projects";
+import { kindLabel, projects, toolLabel } from "@/content/projects";
 import Intro from "@/components/Intro";
 import Image from "next/image";
 import ProjectGlyph from "@/components/glyphs";
@@ -64,7 +64,7 @@ export default async function Projects({ params }: { params: Promise<{ lang: Lan
                   <p className="mt-4 max-w-3xl text-[17px] text-ink/80">{t(p.short, lang)}</p>
                   <p className="mt-4 max-w-3xl text-[14.5px] text-grey">{t(p.nature, lang)}</p>
                   <ul className="mt-5 flex flex-wrap gap-2">
-                    {p.tools.slice(0, 6).map((x) => <li key={x} className="chip !bg-paper">{x}</li>)}
+                    {p.tools.slice(0, 6).map((x) => <li key={x} className="chip !bg-paper">{toolLabel(x, lang)}</li>)}
                   </ul>
                   <span className="mt-6 inline-flex items-center gap-2 font-bold text-electric">{t(ui.cta.readCase, lang)} <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span></span>
                 </div>

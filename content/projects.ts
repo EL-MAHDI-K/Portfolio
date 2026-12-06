@@ -540,3 +540,18 @@ export const projects: Project[] = [
 export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);
 }
+
+/** French labels for the tool chips that are English words (product names stay as they are). */
+const toolFr: Record<string, string> = {
+  "Carrier aggregation": "Agrégation de porteuses",
+  "Handover KPIs": "KPI de handover",
+  "ETCS Level 2": "ETCS niveau 2",
+  "LaTeX / slides": "LaTeX / diapositives",
+  Optoelectronics: "Optoélectronique",
+  Semiconductors: "Semi-conducteurs",
+  "LED and laser diodes": "LED et diodes laser",
+  "PIN / APD photodiodes": "Photodiodes PIN / APD",
+  "Optical fibre": "Fibre optique",
+  "Monte Carlo": "Monte-Carlo",
+};
+export const toolLabel = (x: string, lang: "en" | "fr") => (lang === "fr" ? toolFr[x] ?? x : x);

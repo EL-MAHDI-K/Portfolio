@@ -80,7 +80,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
             </h1>
             <p className="rise mt-7 font-serif text-[clamp(24px,2.9vw,38px)] italic leading-tight text-white/95">{t(profile.role, lang)}</p>
             <ul className="rise mt-4 flex flex-wrap gap-2" aria-label="Focus">
-              {["Mobile Networks", "RF/RAN", "LTE & 5G NR", "Optical Networks"].map((f) => (
+              {[L("Mobile Networks", "Réseaux mobiles"), L("RF/RAN", "RF/RAN"), L("LTE & 5G NR", "LTE & 5G NR"), L("Optical Networks", "Réseaux optiques")].map((f) => t(f, lang)).map((f) => (
                 <li key={f} className="chip">{f}</li>
               ))}
             </ul>

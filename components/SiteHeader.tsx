@@ -46,11 +46,13 @@ export default function SiteHeader({ lang }: { lang: Lang }) {
       <a href="#content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:bg-white focus:px-3 focus:py-2 focus:text-ink">
         {t(ui.nav.skip, lang)}
       </a>
-      <div className="wrap flex h-[64px] items-center gap-5">
+      <div className="wrap flex h-[64px] items-center gap-3 sm:gap-5">
         <Link href={href(lang)} className="group flex items-center gap-3" aria-label="El Mahdi Kechbal – home">
           <SignalBars />
-          <span className="display whitespace-nowrap text-[14px] tracking-[0.02em] sm:text-[15px]">
-            <span className="text-amber">El Mahdi</span> Kechbal<span className="text-cyan">.</span>
+          {/* Stacked lockup on phones, one line from 640px. */}
+          <span className="display flex flex-col whitespace-nowrap text-[13px] leading-[1.08] tracking-[0.02em] sm:flex-row sm:gap-[0.42em] sm:text-[15px] sm:leading-none">
+            <span className="text-amber">El Mahdi</span>
+            <span>Kechbal<span className="text-cyan">.</span></span>
           </span>
         </Link>
 

@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import { href, locales, num, t, type L, type Lang } from "@/lib/i18n";
 import { alternates } from "@/lib/site";
 import { ui } from "@/content/dictionary";
-import { getProject, kindLabel, projects, type Project } from "@/content/projects";
+import { getProject, kindLabel, projects, toolLabel, type Project } from "@/content/projects";
 import {
   AmScopes, AuditGauges, BlockChain, CorridorChart, Ddl2Split, DiagnosisChain, EventTimeline, Fibre, MimoArrays, simulinkBlocks, weatherBlocks,
 } from "@/components/art";
@@ -170,7 +170,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ lang: La
 
       <section className="wrap py-14"><Showcase p={p} lang={lang} /></section>
 
-      <div className="wrap grid gap-12 pb-24 lg:grid-cols-[15rem_minmax(0,1fr)]">
+      <div className="wrap grid grid-cols-1 gap-12 pb-24 lg:grid-cols-[15rem_minmax(0,1fr)]">
         <aside className="hidden lg:block">
           <nav aria-label={t(c.onThisPage, lang)} className="sticky top-28">
             <p className="anno">{t(c.onThisPage, lang)}</p>
@@ -181,7 +181,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ lang: La
             </ol>
             <div className="mt-8">
               <p className="anno">{t(c.tools, lang)}</p>
-              <ul className="mt-3 flex flex-wrap gap-1.5">{p.tools.map((x) => <li key={x} className="chip">{x}</li>)}</ul>
+              <ul className="mt-3 flex flex-wrap gap-1.5">{p.tools.map((x) => <li key={x} className="chip">{toolLabel(x, lang)}</li>)}</ul>
             </div>
           </nav>
         </aside>
@@ -193,7 +193,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ lang: La
           <Section id="objectives" n="2" title={t(c.objectives, lang)}><Bullets items={p.objectives} lang={lang} /></Section>
           <Section id="method" n="3" title={t(c.methodology, lang)}>
             <Bullets items={p.methodology} lang={lang} />
-            <ul className="mt-6 flex flex-wrap gap-1.5 lg:hidden">{p.tools.map((x) => <li key={x} className="chip">{x}</li>)}</ul>
+            <ul className="mt-6 flex flex-wrap gap-1.5 lg:hidden">{p.tools.map((x) => <li key={x} className="chip">{toolLabel(x, lang)}</li>)}</ul>
           </Section>
           <Section id="work" n="4" title={t(c.implementation, lang)}><Bullets items={p.implementation} lang={lang} /></Section>
           <Section id="results" n="5" title={t(c.results, lang)}>

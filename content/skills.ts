@@ -24,7 +24,7 @@ export const skillGroups: SkillGroup[] = [
     id: "ran",
     title: L("Mobile networks & RAN", "Réseaux mobiles & RAN"),
     items: [
-      { name: "GSM-R / ETCS Level 2", level: "practice", where: ONCF },
+      { name: L("GSM-R / ETCS Level 2", "GSM-R / ETCS niveau 2"), level: "practice", where: ONCF },
       { name: L("Handover & radio KPI analysis (RxLev, RxQual, TA)", "Analyse de handover et de KPI radio (RxLev, RxQual, TA)"), level: "practice", where: ONCF },
       { name: L("LTE-Advanced planning & dimensioning", "Planification et dimensionnement LTE-Advanced"), level: "practice", where: LTE },
       { name: L("Carrier aggregation, MIMO", "Agrégation de porteuses, MIMO"), level: "practice", where: LTE },
@@ -90,7 +90,7 @@ export const skillGroups: SkillGroup[] = [
     id: "embedded",
     title: L("Embedded systems", "Systèmes embarqués"),
     items: [
-      { name: "ESP32, sensors, I2C", level: "practice", where: L("Weather station", "Station météo") },
+      { name: L("ESP32, sensors, I2C", "ESP32, capteurs, I2C"), level: "practice", where: L("Weather station", "Station météo") },
       { name: "Proteus ISIS", level: "practice", where: L("Weather station", "Station météo") },
       { name: L("FPGA / VHDL, finite state machines", "FPGA / VHDL, machines à états finis"), level: "academic" },
       { name: L("Arduino, LoRaWAN, assembly", "Arduino, LoRaWAN, assembleur"), level: "academic" },
