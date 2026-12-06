@@ -1,0 +1,29 @@
+{
+  "name": "elmahdi-kechbal-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bilingual (EN/FR) portfolio of El Mahdi Kechbal, telecommunications engineering student seeking a PFE internship in 2027.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.2.9",
+    "react-dom": "19.2.9"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.4",
+    "@types/node": "22.20.7",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "postcss": "8.5.34",
+    "tailwindcss": "4.3.4",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=20.9"
+  }
+}

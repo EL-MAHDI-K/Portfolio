@@ -1,0 +1,260 @@
+@import "tailwindcss";
+
+/*
+  ART DIRECTION · "The transmission chain"
+  The site reads like a signal travelling from a transmitter (who I am) through a channel
+  (the projects, each a different medium: rail radio, cellular grid, glass fibre) to a receiver (you).
+  - Paper: off-white engineering grid. Night: deep navy oscilloscope screen.
+  - Type: Archivo Expanded for display (wide, mechanical, poster-like), Archivo for text,
+    IBM Plex Mono only for measured values and units, like annotations on a drawing.
+  - Colour: navy carries structure, electric blue carries action, cyan is reserved for signal traces.
+*/
+@theme {
+  --color-night: #0a1119;
+  --color-navy: #111a25;
+  --color-navy-2: #1c2633;
+  --color-electric: #1f4bff;
+  --color-electric-2: #1638c8;
+  --color-cyan: #22d3e6;
+  --color-cyan-2: #9ff0f8;
+  --color-paper: #f4f5f2;
+  --color-paper-2: #e9ebe6;
+  --color-white: #ffffff;
+  --color-ink: #0a1022;
+  --color-grey: #5a6274;
+  --color-grey-2: #9aa2b2;
+  --color-line: #d7dbe2;
+  --color-hot: #ff5a36;
+  /* Sampled from the photographs: the sunset over the masts and the light in the fibres. */
+  --color-amber: #f0a35e;
+  --color-amber-2: #ffd3a1;
+  --color-slate: #2b3542;
+
+  --font-display: var(--font-archivo), "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-archivo), "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--color-paper);
+    background-image:
+      linear-gradient(to right, rgb(10 22 51 / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(10 22 51 / 0.045) 1px, transparent 1px);
+    background-size: 32px 32px;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-stretch: 125%;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1;
+    text-wrap: balance;
+  }
+  h4 { font-family: var(--font-display); font-weight: 700; }
+  :focus-visible {
+    outline: 3px solid var(--color-cyan);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+  ::selection { background: var(--color-cyan); color: var(--color-night); }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: clamp(18px, 4vw, 44px);
+  }
+  .night {
+    background-color: var(--color-night);
+    background-image:
+      linear-gradient(to right, rgb(34 211 230 / 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(34 211 230 / 0.07) 1px, transparent 1px);
+    background-size: 48px 48px;
+    color: white;
+  }
+  .navy { background: var(--color-navy); color: white; }
+  .mono { font-family: var(--font-mono); font-feature-settings: "zero" 1; }
+  .anno {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    letter-spacing: 0.02em;
+    color: var(--color-grey);
+  }
+  .night .anno, .navy .anno { color: var(--color-cyan-2); }
+  .stage {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--color-electric);
+  }
+  .night .stage, .navy .stage { color: var(--color-cyan); }
+  .stage::before {
+    content: "";
+    width: 28px;
+    height: 10px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 10'%3E%3Cpath d='M0 5 Q3.5 0 7 5 T14 5 T21 5 T28 5' fill='none' stroke='%2322d3e6' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat center / contain;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 48px;
+    padding: 0 1.25rem;
+    font-weight: 700;
+    font-size: 15px;
+    border-radius: 2px;
+    transition: background-color .2s, color .2s, box-shadow .2s, transform .2s;
+  }
+  .btn-signal { background: var(--color-amber); color: var(--color-night); }
+  .btn-signal:hover { background: var(--color-amber-2); box-shadow: 6px 6px 0 rgb(240 163 94 / .35); transform: translate(-2px, -2px); }
+  .btn-blue { background: var(--color-electric); color: white; }
+  .btn-blue:hover { box-shadow: 6px 6px 0 var(--color-night); transform: translate(-2px, -2px); }
+  .btn-line { box-shadow: inset 0 0 0 1.5px currentColor; }
+  .btn-line:hover { box-shadow: inset 0 0 0 1.5px currentColor, 6px 6px 0 var(--color-cyan); transform: translate(-2px, -2px); }
+  .night .btn-line:hover, .navy .btn-line:hover, .dusk .btn-line:hover { box-shadow: inset 0 0 0 1.5px currentColor, 6px 6px 0 rgb(240 163 94 / .45); }
+  .u { background-image: linear-gradient(currentColor, currentColor); background-size: 0 1.5px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .25s; }
+  .u:hover { background-size: 100% 1.5px; }
+  .chip {
+    display: inline-flex; align-items: center; white-space: nowrap;
+    font-family: var(--font-mono); font-size: 12.5px; line-height: 1;
+    padding: 7px 9px; border: 1px solid var(--color-line); background: var(--color-white); color: var(--color-navy);
+  }
+  .night .chip, .navy .chip { background: transparent; border-color: rgb(255 255 255 / .22); color: white; }
+  .prose-block p + p { margin-top: 1em; }
+  .sheet { background: var(--color-white); border: 1px solid var(--color-line); }
+}
+
+/* One purposeful motion: the signal is drawn when it first appears. */
+@keyframes draw { from { stroke-dashoffset: var(--len, 1200); } to { stroke-dashoffset: 0; } }
+.draw { stroke-dasharray: var(--len, 1200); animation: draw 2.2s cubic-bezier(.3,.6,.2,1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise .8s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .draw, .rise { animation: none; }
+  .btn:hover { transform: none; }
+  .photon { display: none; }
+}
+
+/* An indeterminate "loading" bar for certifications in preparation (no fake percentage). */
+@keyframes load { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
+@media (prefers-reduced-motion: reduce) { [class*="animate-[load"] { animation: none; } }
+
+/* ------------------------------------------------------------------ */
+/* Photographic sections                                               */
+/* Each photo gets its own grade, tuned to its light and composition.  */
+/* ------------------------------------------------------------------ */
+.dusk { background-color: var(--color-night); color: white; }
+.dusk .anno { color: var(--color-amber-2); }
+.dusk .stage { color: var(--color-amber); }
+.dusk .chip { background: rgb(10 17 25 / .45); border-color: rgb(255 255 255 / .25); color: white; backdrop-filter: blur(4px); }
+
+.fade-b { mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%); }
+.fade-tb { mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 62%, transparent 100%); }
+
+/* Hero · tower and satellite: the dark sky on the left carries the name, the tower stays lit on the right. */
+.grade-tower {
+  background:
+    linear-gradient(90deg, rgb(10 17 25 / .96) 0%, rgb(10 17 25 / .86) 34%, rgb(10 17 25 / .35) 62%, rgb(10 17 25 / .05) 100%),
+    linear-gradient(180deg, rgb(10 17 25 / .55) 0%, transparent 22%, transparent 70%, rgb(10 17 25 / .9) 100%);
+}
+/* GSM-R · the train: keep the warm sunset and the headlight, darken the sky for the headline. */
+.grade-rail {
+  background:
+    linear-gradient(100deg, rgb(10 17 25 / .94) 0%, rgb(10 17 25 / .74) 36%, rgb(10 17 25 / .12) 70%, transparent 100%),
+    radial-gradient(60% 70% at 80% 70%, transparent 0%, rgb(10 17 25 / .25) 100%);
+}
+/* LTE · the city: a slightly cooler grade so the network arcs read as coverage, not as sunset. */
+.grade-city {
+  background:
+    linear-gradient(95deg, rgb(10 17 25 / .95) 0%, rgb(10 17 25 / .7) 40%, rgb(17 34 48 / .25) 75%, rgb(17 34 48 / .1) 100%),
+    linear-gradient(180deg, rgb(10 17 25 / .2) 0%, transparent 40%);
+  mix-blend-mode: normal;
+}
+/* Optics · the fibre: the brightest photo, so it is dimmed and kept to the right half. */
+.grade-fibre {
+  background:
+    linear-gradient(90deg, rgb(10 17 25 / .97) 0%, rgb(10 17 25 / .88) 40%, rgb(10 17 25 / .45) 70%, rgb(10 17 25 / .3) 100%),
+    linear-gradient(180deg, transparent 50%, rgb(10 17 25 / .85) 100%);
+}
+/* Contact · the architecture: an open horizon, closed at the bottom for the footer links. */
+.grade-arch {
+  background:
+    linear-gradient(90deg, rgb(10 17 25 / .9) 0%, rgb(10 17 25 / .62) 42%, rgb(10 17 25 / .08) 78%, transparent 100%),
+    linear-gradient(180deg, rgb(10 17 25 / .7) 0%, transparent 30%, transparent 55%, rgb(10 17 25 / .95) 88%);
+}
+/* The night grid carried over the photos: same 48px pitch, aligned with the plain sections,
+   a little brighter so it stays visible on the lit parts of each picture. */
+.photo-grid {
+  background-image:
+    linear-gradient(to right, rgb(34 211 230 / 0.13) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(34 211 230 / 0.13) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mix-blend-mode: screen;
+}
+/* Page headers. These images are already dark on the left, so the grades stay light
+   and mostly protect the title; each keeps its own dominant light. */
+/* About · a mast above the clouds: warm horizon kept, sky deepened for the title. */
+.grade-summit { background: linear-gradient(90deg, rgb(10 17 25 / .9) 0%, rgb(10 17 25 / .6) 40%, rgb(10 17 25 / .05) 75%, transparent 100%), linear-gradient(180deg, transparent 60%, rgb(10 17 25 / .7) 100%); }
+/* Projects · coverage lobes over terrain: the green radio light is the subject, barely touched. */
+.grade-coverage { background: linear-gradient(90deg, rgb(10 17 25 / .88) 0%, rgb(10 17 25 / .55) 42%, transparent 72%), linear-gradient(180deg, transparent 45%, rgb(10 17 25 / .75) 100%); }
+/* Experience · the only train among the page headers: GSM-R on a viaduct. */
+.grade-viaduct { background: linear-gradient(95deg, rgb(10 17 25 / .92) 0%, rgb(10 17 25 / .65) 40%, rgb(10 17 25 / .1) 72%, transparent 100%); }
+/* Skills · RF components on a bench: a product shot, kept bright and sharp on the right. */
+.grade-rf { background: linear-gradient(90deg, rgb(10 17 25 / .85) 0%, rgb(10 17 25 / .5) 45%, transparent 70%); }
+/* Education · dish, prism and wavefronts: violet light, softened so it reads as a backdrop. */
+.grade-theory { background: linear-gradient(90deg, rgb(10 17 25 / .9) 0%, rgb(10 17 25 / .62) 42%, rgb(10 17 25 / .18) 75%, rgb(10 17 25 / .1) 100%); }
+/* Contact · a terrace lounge with light ribbons: an invitation, the warmest grade. */
+.grade-lounge { background: linear-gradient(90deg, rgb(10 17 25 / .88) 0%, rgb(10 17 25 / .55) 42%, transparent 75%), linear-gradient(180deg, transparent 55%, rgb(10 17 25 / .6) 100%); }
+
+/* Education · degrees: a staircase from physics to the network; the steps stay lit on the right. */
+.grade-degrees { background: linear-gradient(90deg, rgb(10 17 25 / .94) 0%, rgb(10 17 25 / .82) 45%, rgb(10 17 25 / .35) 75%, rgb(10 17 25 / .2) 100%), linear-gradient(180deg, transparent 60%, rgb(10 17 25 / .75) 100%); }
+/* Weather station (Licence PFE): the mast and the sunset kept on the right. */
+.grade-weather { background: linear-gradient(95deg, rgb(10 17 25 / .93) 0%, rgb(10 17 25 / .7) 42%, rgb(10 17 25 / .1) 75%, transparent 100%), linear-gradient(180deg, transparent 55%, rgb(10 17 25 / .6) 100%); }
+/* Transmission chains: the bright waveform crosses the middle, so the left half is closed harder. */
+.grade-transmission { background: linear-gradient(90deg, rgb(10 17 25 / .96) 0%, rgb(10 17 25 / .86) 45%, rgb(10 17 25 / .35) 75%, rgb(10 17 25 / .15) 100%), linear-gradient(180deg, transparent 55%, rgb(10 17 25 / .7) 100%); }
+/* Massive MIMO: the tower and its beams to the phones stay on the right. */
+.grade-mimo { background: linear-gradient(95deg, rgb(10 17 25 / .93) 0%, rgb(10 17 25 / .72) 42%, rgb(10 17 25 / .12) 75%, transparent 100%), linear-gradient(180deg, transparent 55%, rgb(10 17 25 / .6) 100%); }
+
+@media (max-width: 767px) {
+  /* On phones the subject sits behind the text: grade top to bottom instead of left to right. */
+  .grade-tower, .grade-rail, .grade-city, .grade-fibre, .grade-arch, .grade-weather, .grade-transmission, .grade-mimo {
+    background: linear-gradient(180deg, rgb(10 17 25 / .9) 0%, rgb(10 17 25 / .72) 35%, rgb(10 17 25 / .35) 70%, rgb(10 17 25 / .85) 100%);
+  }
+}
+
+@media (max-width: 767px) {
+  /* Page headers on phones: the text covers the whole picture, so the veil is even and stronger. */
+  .grade-summit, .grade-coverage, .grade-viaduct, .grade-rf, .grade-theory, .grade-lounge, .grade-degrees {
+    background: linear-gradient(180deg, rgb(10 17 25 / .88) 0%, rgb(10 17 25 / .8) 55%, rgb(10 17 25 / .7) 100%);
+  }
+}
+
+/* Very slow drift on the hero photo only. */
+@keyframes drift { from { transform: scale(1.02); } to { transform: scale(1.08) translate3d(-1%, -0.5%, 0); } }
+.drift { animation: drift 40s ease-in-out infinite alternate; transform-origin: 80% 40%; }
+
+/* Sections fade in once when they enter the viewport (progressive: visible without JS). */
+@supports (animation-timeline: view()) {
+  .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drift, .reveal { animation: none; }
+}
