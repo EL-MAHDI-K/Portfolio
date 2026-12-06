@@ -21,7 +21,7 @@ function Act({ n, title, children, lang }: { n: number; title: L; children: Reac
     <div className="grid gap-6 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-12">
       <div className="lg:sticky lg:top-28 lg:self-start">
         <span className="font-display text-[64px] font-extrabold leading-none text-electric/15 [font-stretch:125%]">0{n}</span>
-        <h3 className="mt-2 text-[22px] uppercase">{t(title, lang)}</h3>
+        <h3 className="mt-2 text-[22px]">{t(title, lang)}</h3>
       </div>
       <div className="space-y-6">{children}</div>
     </div>

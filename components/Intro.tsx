@@ -23,7 +23,7 @@ export default function Intro({
       <CarrierTrace className="pointer-events-none absolute inset-x-0 bottom-[-40px] h-[180px] w-full opacity-40" />
       <div className={`wrap relative pb-16 pt-14 sm:pb-20 ${photo ? "sm:pt-32 lg:pb-28" : "sm:pt-20"}`}>
         <p className="stage rise">{stage}</p>
-        <h1 className="rise mt-6 max-w-5xl text-[clamp(40px,7.4vw,96px)] uppercase">{title}</h1>
+        <h1 className="rise mt-6 max-w-5xl text-[clamp(40px,7.4vw,96px)]">{title}</h1>
         {lead && <p className="rise mt-6 max-w-2xl text-[18px] leading-relaxed text-white/75 sm:text-[20px]">{lead}</p>}
         {children}
       </div>

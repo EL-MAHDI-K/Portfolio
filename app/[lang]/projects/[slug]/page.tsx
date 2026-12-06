@@ -52,7 +52,7 @@ function Section({ id, n, title, children }: { id: string; n: string; title: str
   return (
     <section id={id} className="scroll-mt-28 border-t border-line pt-10">
       <span className="mono text-[12.5px] text-electric">§{n}</span>
-      <h2 className="mt-2 text-[clamp(24px,2.8vw,34px)] uppercase">{title}</h2>
+      <h2 className="mt-2 text-[clamp(24px,2.8vw,34px)]">{title}</h2>
       <div className="mt-6">{children}</div>
     </section>
   );
@@ -139,7 +139,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ lang: La
               <span className="chip !border-cyan !text-cyan">{t(kindLabel[p.kind], lang)}</span>
               <span className="chip">{t(p.period, lang)}</span>
             </div>
-            <h1 className="rise mt-6 text-[clamp(34px,5.6vw,76px)] uppercase leading-[0.95]">{t(p.title, lang)}</h1>
+            <h1 className="rise mt-6 text-[clamp(34px,5.6vw,76px)] leading-[0.95]">{t(p.title, lang)}</h1>
             <p className="rise mt-6 max-w-3xl text-[18px] leading-relaxed text-white/75">{t(p.summary, lang)}</p>
             <p className="anno mt-5 max-w-3xl">{t(p.context, lang)}</p>
             {p.slug === "gsm-r-oncf" && <Logo name="oncf" h={40} className="mt-6" />}
@@ -239,7 +239,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ lang: La
             return (
               <Link key={k} href={href(lang, `/projects/${pr.slug}`)} className={`group py-10 ${k ? "md:text-right" : ""}`}>
                 <span className="anno">{arrow as string} {t(label as L, lang)}</span>
-                <span className="mt-3 block font-display text-[clamp(20px,2.2vw,28px)] font-extrabold uppercase leading-tight [font-stretch:125%] group-hover:text-cyan">{t(pr.title, lang)}</span>
+                <span className="mt-3 block font-serif text-[clamp(22px,2.4vw,30px)] font-medium leading-tight tracking-[-0.015em] group-hover:text-cyan">{t(pr.title, lang)}</span>
               </Link>
             );
           })}

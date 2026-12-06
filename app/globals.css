@@ -5,26 +5,30 @@
   The site reads like a signal travelling from a transmitter (who I am) through a channel
   (the projects, each a different medium: rail radio, cellular grid, glass fibre) to a receiver (you).
   - Paper: off-white engineering grid. Night: deep navy oscilloscope screen.
-  - Type: Archivo Expanded for display (wide, mechanical, poster-like), Archivo for text,
-    IBM Plex Mono only for measured values and units, like annotations on a drawing.
-  - Colour: navy carries structure, electric blue carries action, cyan is reserved for signal traces.
+  - Type, three voices like a technical journal:
+    Newsreader (serif) for headlines, the editorial voice; Archivo Expanded only for the name
+    and for figures read like an instrument display; Archivo for text; IBM Plex Mono for
+    measured values and units, like annotations on a drawing.
+  - Colour: navy carries structure, cobalt carries action, cyan is reserved for signal traces,
+    amber (sampled from the photographs) marks the identity: the first name and the main call to action.
+  - Paper: a warm drafting-paper white, so the dark photographic sections feel printed, not lit.
 */
 @theme {
   --color-night: #0a1119;
   --color-navy: #111a25;
   --color-navy-2: #1c2633;
-  --color-electric: #1f4bff;
-  --color-electric-2: #1638c8;
-  --color-cyan: #22d3e6;
+  --color-electric: #2b4fd6;
+  --color-electric-2: #1f3caf;
+  --color-cyan: #38c9d8;
   --color-cyan-2: #9ff0f8;
-  --color-paper: #f4f5f2;
-  --color-paper-2: #e9ebe6;
+  --color-paper: #f5f3ee;
+  --color-paper-2: #ebe7df;
   --color-white: #ffffff;
-  --color-ink: #0a1022;
-  --color-grey: #5a6274;
+  --color-ink: #0c1524;
+  --color-grey: #5b6270;
   --color-grey-2: #9aa2b2;
-  --color-line: #d7dbe2;
-  --color-hot: #ff5a36;
+  --color-line: #dbd6cc;
+  --color-hot: #ec5a3a;
   /* Sampled from the photographs: the sunset over the masts and the light in the fibres. */
   --color-amber: #f0a35e;
   --color-amber-2: #ffd3a1;
@@ -32,6 +36,7 @@
 
   --font-display: var(--font-archivo), "Archivo", ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-archivo), "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), "Newsreader", Georgia, "Times New Roman", serif;
   --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
 }
 
@@ -55,13 +60,14 @@
     overflow-x: clip;
   }
   h1, h2, h3 {
-    font-family: var(--font-display);
-    font-stretch: 125%;
-    font-weight: 800;
-    letter-spacing: -0.025em;
-    line-height: 1;
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+    font-weight: 500;
+    letter-spacing: -0.018em;
+    line-height: 1.02;
     text-wrap: balance;
   }
+  h1 { font-weight: 450; letter-spacing: -0.024em; }
   h4 { font-family: var(--font-display); font-weight: 700; }
   :focus-visible {
     outline: 3px solid var(--color-cyan);
@@ -72,6 +78,14 @@
 }
 
 @layer components {
+  /* The identity voice: wide, heavy capitals. Used for the name and for figures only. */
+  .display {
+    font-family: var(--font-display);
+    font-stretch: 125%;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+  }
   .wrap {
     width: 100%;
     max-width: 1240px;

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { num, t, type L, type Lang } from "@/lib/i18n";
+import { t, type L, type Lang } from "@/lib/i18n";
 import { alternates } from "@/lib/site";
 import { ui } from "@/content/dictionary";
 import { certifications, curriculum, degrees, languages } from "@/content/education";
@@ -25,13 +25,16 @@ export default async function Education({ params }: { params: Promise<{ lang: La
       <section className="wrap py-20 lg:py-28">
         <Channel n="01" label={t(e.curriculum, lang)} />
         <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
-          <h2 className="max-w-4xl text-[clamp(30px,4vw,52px)] uppercase">{t(L("Master IST, semester by semester.", "Master IST, semestre par semestre."), lang)}</h2>
+          <h2 className="max-w-4xl text-[clamp(30px,4vw,52px)]">{t(L("Master IST, semester by semester.", "Master IST, semestre par semestre."), lang)}</h2>
           <div className="flex items-center gap-6">
             <Logo name="ibn-tofail" h={104} />
             <span aria-hidden="true" className="h-20 w-px bg-line" />
             <Logo name="ist" h={104} />
           </div>
         </div>
+        <p className="mt-8 max-w-3xl border-l-2 border-amber pl-4 text-[17px] leading-relaxed text-ink/85">
+          {t(L("M1 passed with honours (mention Bien) at the first session: every module of S1 and S2 validated, no resit.", "M1 validé avec mention Bien en session normale : tous les modules de S1 et S2 validés, sans rattrapage."), lang)}
+        </p>
         <div className="mt-12 space-y-10">
           {curriculum.map((s) => (
             <div key={s.id} className="grid gap-4 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-8">
@@ -39,8 +42,8 @@ export default async function Education({ params }: { params: Promise<{ lang: La
                 <span className="font-display text-[56px] font-extrabold leading-none text-electric [font-stretch:125%]">{s.id}</span>
                 <div className="lg:mt-3">
                   <span className="anno block">{s.year}</span>
-                  {s.grade ? (
-                    <span className="mono mt-1 block text-[14px] font-medium text-ink">{num(s.grade, lang)} <span className="text-grey">· {t(L("first session", "session normale"), lang)}</span></span>
+                  {s.status ? (
+                    <span className="mono mt-1 block text-[13px] font-medium text-ink"><span aria-hidden="true" className="mr-1.5 text-electric">✓</span>{t(s.status, lang)}</span>
                   ) : (
                     <span className="mono mt-1 block text-[13px] text-hot">{t(e.inProgress, lang)}</span>
                   )}
@@ -48,8 +51,8 @@ export default async function Education({ params }: { params: Promise<{ lang: La
               </div>
               <ol className="grid grid-cols-1 gap-[3px] sm:grid-cols-2 xl:grid-cols-4">
                 {s.courses.map((c, k) => (
-                  <li key={k} className={`flex min-h-[88px] flex-col justify-between p-4 ${s.grade ? "bg-navy text-white" : "border border-dashed border-electric/50 bg-white"}`}>
-                    <span className={`mono text-[11.5px] ${s.grade ? "text-cyan" : "text-electric"}`}>{s.id}.{k + 1}</span>
+                  <li key={k} className={`flex min-h-[88px] flex-col justify-between p-4 ${s.status ? "bg-navy text-white" : "border border-dashed border-electric/50 bg-white"}`}>
+                    <span className={`mono text-[11.5px] ${s.status ? "text-cyan" : "text-electric"}`}>{s.id}.{k + 1}</span>
                     <span className="mt-2 text-[15px] font-medium leading-snug">{t(c, lang)}</span>
                   </li>
                 ))}
@@ -68,7 +71,7 @@ export default async function Education({ params }: { params: Promise<{ lang: La
               <li key={i} className="grid gap-3 py-8 md:grid-cols-[11rem_minmax(0,1fr)_auto] md:items-center md:gap-10">
                 <span className="mono text-[14px] text-cyan">{d.years}</span>
                 <div>
-                  <h3 className="text-[clamp(20px,2.4vw,30px)] uppercase">{t(d.title, lang)}</h3>
+                  <h3 className="text-[clamp(20px,2.4vw,30px)]">{t(d.title, lang)}</h3>
                   <p className="mt-2 text-white/75">{t(d.school, lang)}</p>
                   <p className="anno mt-2">{t(d.note, lang)}</p>
                 </div>
@@ -91,7 +94,7 @@ export default async function Education({ params }: { params: Promise<{ lang: La
             {certifications.map((c) => (
               <li key={c.name} className="sheet p-5">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="font-display text-[20px] font-extrabold [font-stretch:115%]">{c.name}</span>
+                  <span className="font-serif text-[24px] font-medium">{c.name}</span>
                   <span className="mono text-[12.5px] text-electric">{t(c.status, lang)}</span>
                 </div>
                 <div className="relative mt-3 h-2 overflow-hidden bg-paper-2" aria-hidden="true">
@@ -106,7 +109,7 @@ export default async function Education({ params }: { params: Promise<{ lang: La
           <ul className="mt-6 space-y-3">
             {languages.map((l, i) => (
               <li key={i} className="flex items-baseline justify-between gap-4 border-b border-line pb-3">
-                <span className="font-display text-[22px] font-extrabold uppercase [font-stretch:125%]">{t(l.name, lang)}</span>
+                <span className="font-serif text-[26px] font-medium">{t(l.name, lang)}</span>
                 <span className="text-right text-[15px] text-grey">{t(l.level, lang)}</span>
               </li>
             ))}

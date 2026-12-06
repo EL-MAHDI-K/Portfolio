@@ -42,7 +42,7 @@ export default async function Contact({ params }: { params: Promise<{ lang: Lang
           </div>
         </div>
         <div className="sheet p-6 sm:p-8">
-          <h2 className="text-[clamp(24px,2.8vw,34px)] uppercase">{t(c.formTitle, lang)}</h2>
+          <h2 className="text-[clamp(24px,2.8vw,34px)]">{t(c.formTitle, lang)}</h2>
           <div className="mt-6"><ContactForm lang={lang} /></div>
         </div>
       </section>

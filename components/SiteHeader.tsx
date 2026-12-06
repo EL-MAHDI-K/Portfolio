@@ -15,28 +15,12 @@ const items = [
   { path: "/contact", key: "contact" },
 ] as const;
 
-/** Four signal bars that fill as the reader scrolls: the page is "received" bar by bar. */
+/** Full signal: four lit bars, the receiver is locked on. */
 function SignalBars() {
-  const [p, setP] = useState(0);
-  useEffect(() => {
-    const on = () => {
-      const h = document.documentElement;
-      const max = h.scrollHeight - h.clientHeight;
-      setP(max > 0 ? h.scrollTop / max : 1);
-    };
-    on();
-    window.addEventListener("scroll", on, { passive: true });
-    window.addEventListener("resize", on);
-    return () => {
-      window.removeEventListener("scroll", on);
-      window.removeEventListener("resize", on);
-    };
-  }, []);
-  const lit = Math.max(1, Math.ceil(p * 4));
   return (
-    <span aria-hidden="true" className="flex h-4 items-end gap-[3px]">
+    <span aria-hidden="true" className="flex h-[15px] items-end gap-[3px]">
       {[0, 1, 2, 3].map((i) => (
-        <span key={i} className={`w-[4px] transition-colors duration-300 ${i < lit ? "bg-cyan" : "bg-white/20"}`} style={{ height: `${(i + 1) * 25}%` }} />
+        <span key={i} className="w-[4px] rounded-[1px] bg-cyan transition-transform duration-300 group-hover:scale-y-110 origin-bottom" style={{ height: `${(i + 1) * 25}%`, transitionDelay: `${i * 40}ms` }} />
       ))}
     </span>
   );
@@ -65,8 +49,8 @@ export default function SiteHeader({ lang }: { lang: Lang }) {
       <div className="wrap flex h-[64px] items-center gap-5">
         <Link href={href(lang)} className="group flex items-center gap-3" aria-label="El Mahdi Kechbal – home">
           <SignalBars />
-          <span className="font-display text-[15px] font-extrabold uppercase tracking-[0.02em] [font-stretch:125%]">
-            Kechbal<span className="text-cyan">.</span>
+          <span className="display whitespace-nowrap text-[14px] tracking-[0.02em] sm:text-[15px]">
+            <span className="text-amber">El Mahdi</span> Kechbal<span className="text-cyan">.</span>
           </span>
         </Link>
 
@@ -124,7 +108,7 @@ export default function SiteHeader({ lang }: { lang: Lang }) {
               <Link
                 href={href(lang, it.path)}
                 aria-current={isActive(it.path) ? "page" : undefined}
-                className={`flex min-h-14 items-center justify-between border-b border-white/10 font-display text-[22px] font-extrabold [font-stretch:125%] ${isActive(it.path) ? "text-cyan" : "text-white"}`}
+                className={`flex min-h-14 items-center justify-between border-b border-white/10 font-serif text-[26px] font-medium ${isActive(it.path) ? "text-cyan" : "text-white"}`}
               >
                 {t(ui.nav[it.key], lang)}
                 <span aria-hidden="true" className="text-cyan">→</span>

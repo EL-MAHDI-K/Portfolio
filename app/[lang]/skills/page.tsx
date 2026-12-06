@@ -43,7 +43,7 @@ export default async function Skills({ params }: { params: Promise<{ lang: Lang 
         {skillGroups.map((g, i) => (
           <div key={g.id} className="sheet">
             <div className="flex items-baseline justify-between gap-4 border-b border-line px-6 py-5">
-              <h2 className="text-[clamp(20px,2.2vw,26px)] uppercase">{t(g.title, lang)}</h2>
+              <h2 className="text-[clamp(20px,2.2vw,26px)]">{t(g.title, lang)}</h2>
               <span className="mono text-[12px] text-electric">B{String(i + 1).padStart(2, "0")}</span>
             </div>
             <ul>

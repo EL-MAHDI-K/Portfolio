@@ -60,7 +60,7 @@ export default async function Projects({ params }: { params: Promise<{ lang: Lan
                 </div>
                 <div className="p-6 sm:p-8">
                   <span className="chip">{t(kindLabel[p.kind], lang)}</span>
-                  <h2 className="mt-4 text-[clamp(24px,3vw,38px)] uppercase group-hover:text-electric">{t(p.title, lang)}</h2>
+                  <h2 className="mt-4 text-[clamp(24px,3vw,38px)] group-hover:text-electric">{t(p.title, lang)}</h2>
                   <p className="mt-4 max-w-3xl text-[17px] text-ink/80">{t(p.short, lang)}</p>
                   <p className="mt-4 max-w-3xl text-[14.5px] text-grey">{t(p.nature, lang)}</p>
                   <ul className="mt-5 flex flex-wrap gap-2">

@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Lan
 const path = [
   { y: "2022", k: L("Baccalaureate, Physical Sciences (BIOF)", "Baccalauréat Sciences Physiques (BIOF)"), d: L("With honours (Assez Bien).", "Mention Assez Bien.") },
   { y: "2022–25", k: L("Bachelor's SMP · Computer Science, Electronics, Automation", "Licence SMP · Informatique, Électronique, Automatique"), d: L("Mohammed V University, Rabat. Final project: connected weather station, graded Très Bien.", "Université Mohammed V, Rabat. PFE : station météo connectée, mention Très Bien.") },
-  { y: "2025–26", k: L("Master IST · M1", "Master IST · M1"), d: L("Ibn Tofail University, Kénitra. Passed at the first session: S1 14.143/20, S2 14.371/20.", "Université Ibn Tofail, Kénitra. Validé en session normale : S1 14,143/20, S2 14,371/20.") },
+  { y: "2025–26", k: L("Master IST · M1", "Master IST · M1"), d: L("Ibn Tofail University, Kénitra. Passed with honours (mention Bien) at the first session, every module validated.", "Université Ibn Tofail, Kénitra. Validé avec mention Bien en session normale, tous les modules validés.") },
   { y: "2026", k: L("Internship · ONCF", "Stage · ONCF"), d: L("GSM-R radio optimisation on the Kénitra–Tangier high-speed line.", "Optimisation radio GSM-R sur la LGV Kénitra–Tanger.") },
   { y: "2026–27", k: L("Master IST · M2", "Master IST · M2"), d: L("Mobile networks, channel coding, RF circuits, ML for telecom. Preparing CCNA ITN and HCIA-5G.", "Réseaux mobiles, codage canal, circuits RF, ML pour les télécoms. Prépare CCNA ITN et HCIA-5G.") },
   { y: "02 · 2027", k: L("PFE internship · 5–6 months", "Stage PFE · 5 à 6 mois"), d: L("Open: France or Morocco. This is where you come in.", "Ouvert : France ou Maroc. C'est là que vous intervenez."), next: true },
@@ -53,7 +53,7 @@ export default async function About({ params }: { params: Promise<{ lang: Lang }
             {a.interests.map((x, i) => (
               <li key={i} className="bg-navy p-6">
                 <span className="mono text-[12.5px] text-cyan">f{i + 1}</span>
-                <p className="mt-6 font-display text-[19px] font-extrabold leading-tight [font-stretch:112%]">{t(x, lang)}</p>
+                <p className="mt-6 font-serif text-[23px] font-medium leading-snug">{t(x, lang)}</p>
               </li>
             ))}
           </ol>
@@ -67,7 +67,7 @@ export default async function About({ params }: { params: Promise<{ lang: Lang }
             <li key={i} className="relative pb-10 last:pb-0">
               <span aria-hidden="true" className={`absolute -left-[41px] top-1 h-4 w-4 rounded-full sm:-left-[57px] ${s.next ? "bg-hot ring-8 ring-hot/20" : "border-2 border-electric bg-paper"}`} />
               <span className={`mono text-[13px] ${s.next ? "text-hot" : "text-electric"}`}>{s.y}</span>
-              <h3 className="mt-2 text-[clamp(20px,2.2vw,26px)] uppercase">{t(s.k, lang)}</h3>
+              <h3 className="mt-2 text-[clamp(20px,2.2vw,26px)]">{t(s.k, lang)}</h3>
               <p className="mt-2 max-w-2xl text-[16px] text-grey">{t(s.d, lang)}</p>
             </li>
           ))}

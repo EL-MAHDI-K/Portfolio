@@ -43,7 +43,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
     { p: L("Origin", "Origine"), v: L("Ibn Tofail University, Kénitra · Bachelor's from Mohammed V University, Rabat", "Université Ibn Tofail, Kénitra · Licence de l'Université Mohammed V, Rabat") },
     { p: L("Operating bands", "Bandes de fonctionnement"), v: L("RAN · RF · LTE & 5G NR · optical networks · AI for telecom", "RAN · RF · LTE & 5G NR · réseaux optiques · IA pour les télécoms") },
     { p: L("Field test", "Essai terrain"), v: L("GSM-R optimisation internship, ONCF, Kénitra–Tangier high-speed line (2026)", "Stage d'optimisation GSM-R, ONCF, LGV Kénitra–Tanger (2026)") },
-    { p: L("Measured averages", "Moyennes mesurées"), v: L("M1 passed at first session · S1 14.143/20 · S2 14.371/20", "M1 validé en session normale · S1 14,143/20 · S2 14,371/20") },
+    { p: L("Master M1", "Master M1"), v: L("Passed with honours (mention Bien) · first session · every module validated", "Validé avec mention Bien · session normale · tous les modules validés") },
     { p: L("Firmware updates", "Mises à jour"), v: L("Preparing Cisco CCNA ITN and Huawei HCIA-5G (not yet obtained)", "Prépare Cisco CCNA ITN et Huawei HCIA-5G (pas encore obtenues)") },
     { p: L("Availability", "Disponibilité"), v: profile.availability.short },
     { p: L("Languages", "Langues"), v: L("Arabic · French · English", "Arabe · Français · Anglais") },
@@ -74,11 +74,11 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
               <p className="stage">Tx · {t(L("transmitter", "émetteur"), lang)}</p>
               <span className="anno">{t(profile.availability.short, lang)}</span>
             </div>
-            <h1 className="rise mt-8 text-[clamp(46px,7.4vw,112px)] uppercase leading-[0.88]">
+            <h1 className="display rise mt-8 text-[clamp(46px,7.4vw,112px)] leading-[0.88]">
               <span className="block">El Mahdi</span>
               <span className="block text-amber">Kechbal</span>
             </h1>
-            <p className="rise mt-8 font-display text-[clamp(20px,2.4vw,30px)] font-bold [font-stretch:112%]">{t(profile.role, lang)}</p>
+            <p className="rise mt-7 font-serif text-[clamp(24px,2.9vw,38px)] italic leading-tight text-white/95">{t(profile.role, lang)}</p>
             <ul className="rise mt-4 flex flex-wrap gap-2" aria-label="Focus">
               {["Mobile Networks", "RF/RAN", "LTE & 5G NR", "Optical Networks"].map((f) => (
                 <li key={f} className="chip">{f}</li>
@@ -105,7 +105,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
       <section className="wrap grid gap-10 py-20 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16 lg:py-28">
         <div>
           <Channel n="00" label={t(h.glanceTitle, lang)} />
-          <h2 className="mt-6 text-[clamp(32px,4.4vw,56px)] uppercase">{t(L("Read the spec before the signal.", "Lire la fiche avant le signal."), lang)}</h2>
+          <h2 className="mt-6 text-[clamp(32px,4.4vw,56px)]">{t(L("Read the spec before the signal.", "Lire la fiche avant le signal."), lang)}</h2>
           <p className="mt-6 max-w-xl text-[18px] leading-relaxed text-ink/80">{t(h.intro, lang)}</p>
           <Link href={href(lang, "/about")} className="btn btn-line mt-8 text-navy">{t(ui.nav.about, lang)} →</Link>
         </div>
@@ -118,8 +118,8 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
         <div className="wrap relative pb-20 pt-24 lg:pb-28 lg:pt-36">
           <Channel n="01" label={t(L("Rail radio · internship", "Radio ferroviaire · stage"), lang)} dark />
           <div className="reveal mt-6 grid max-w-[40rem] gap-8">
-            <h2 className="text-[clamp(30px,4vw,54px)] uppercase">
-              {t(L("Reported at sites 5–6. Found at site 2.", "Signalé aux sites 5–6. Trouvé au site 2."), lang)}
+            <h2 className="text-[clamp(30px,4vw,54px)]">
+              {t(L("Reported at sites 5⁠–⁠6. Found at site 2.", "Signalé aux sites 5⁠–⁠6. Trouvé au site 2."), lang)}
             </h2>
             <div>
               <p className="text-[17.5px] leading-relaxed text-white/75">{t(oncf.summary, lang)}</p>
@@ -146,7 +146,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
         <div className="wrap relative pb-20 pt-28 lg:pb-28 lg:pt-40">
         <Channel n="02" label={t(L("Cellular · individual project", "Cellulaire · projet individuel"), lang)} dark />
         <div className="reveal mt-6 grid max-w-[40rem] gap-8">
-          <h2 className="text-[clamp(30px,4vw,54px)] uppercase">
+          <h2 className="text-[clamp(30px,4vw,54px)]">
             {t(L("One LTE-A network. Two opposite cities.", "Un réseau LTE-A. Deux villes opposées."), lang)}
           </h2>
           <div>
@@ -168,7 +168,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
         <div className="wrap relative pb-20 pt-24 lg:pb-28 lg:pt-36">
           <Channel n="03" label={t(L("Optical · teaching material", "Optique · support pédagogique"), lang)} dark />
           <div className="reveal mt-6 grid max-w-[40rem] gap-8">
-            <h2 className="text-[clamp(30px,4vw,54px)] uppercase">
+            <h2 className="text-[clamp(30px,4vw,54px)]">
               {t(L("167 pages, from the photon to the fibre link.", "167 pages, du photon à la liaison fibre."), lang)}
             </h2>
             <p className="text-[17.5px] leading-relaxed text-white/75">{t(optics.summary, lang)}</p>
@@ -187,7 +187,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
               <Link href={href(lang, `/projects/${p.slug}`)} className="group grid items-center gap-5 py-7 sm:grid-cols-[4rem_minmax(0,1fr)_12rem] sm:gap-8">
                 <span className="mono text-[13px] text-electric">CH-0{i + 4}</span>
                 <span>
-                  <span className="block font-display text-[clamp(22px,2.6vw,32px)] font-extrabold uppercase leading-[1.02] [font-stretch:125%] group-hover:text-electric">{t(p.title, lang)}</span>
+                  <span className="block font-serif text-[clamp(24px,2.8vw,34px)] font-medium leading-[1.06] tracking-[-0.015em] group-hover:text-electric">{t(p.title, lang)}</span>
                   <span className="mt-2 block max-w-2xl text-[15.5px] text-grey">{t(p.short, lang)}</span>
                 </span>
                 <span className="hidden bg-navy p-3 transition-transform group-hover:-translate-y-1 sm:block">
@@ -205,14 +205,14 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
         <div className="wrap grid gap-8 py-14 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:items-center">
           <div>
             <Channel n="++" label={t(L("Uploading", "Chargement en cours"), lang)} />
-            <h2 className="mt-4 text-[clamp(26px,3vw,38px)] uppercase">{t(ui.education.certs, lang)}</h2>
+            <h2 className="mt-4 text-[clamp(26px,3vw,38px)]">{t(ui.education.certs, lang)}</h2>
             <p className="mt-3 text-[15.5px] text-grey">{t(ui.education.certsNote, lang)}</p>
           </div>
           <ul className="space-y-5">
             {certifications.map((c) => (
               <li key={c.name}>
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="font-display text-[18px] font-extrabold [font-stretch:115%]">{c.name}</span>
+                  <span className="font-serif text-[22px] font-medium">{c.name}</span>
                   <span className="mono text-[12.5px] text-electric">{t(c.status, lang)}</span>
                 </div>
                 <div className="relative mt-2 h-2 overflow-hidden bg-paper-2" aria-hidden="true">

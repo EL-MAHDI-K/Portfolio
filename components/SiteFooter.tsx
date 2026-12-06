@@ -12,7 +12,7 @@ export default function SiteFooter({ lang }: { lang: Lang }) {
       <Photo name="arch" grade="grade-arch" fade="none" className="inset-0" imgClassName="h-full w-full object-cover object-[78%_45%] md:object-[70%_50%]" />
       <div className="wrap relative pb-14 pt-28 lg:pt-40">
         <p className="stage">Rx</p>
-        <p className="mt-5 max-w-4xl font-display text-[clamp(28px,4.4vw,52px)] font-extrabold leading-[1.02] [font-stretch:125%]">
+        <p className="mt-5 max-w-4xl font-serif text-[clamp(32px,4.8vw,60px)] font-medium leading-[1.04] tracking-[-0.02em] [text-wrap:balance]">
           {t({ en: "Signal received? Let's talk about your 2027 internship.", fr: "Signal reçu ? Parlons de votre stage 2027." }, lang)}
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
