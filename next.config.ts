@@ -15,7 +15,11 @@ const nextConfig: NextConfig = {
     ? { output: "export" as const }
     : {
         async redirects() {
-          return [{ source: "/", destination: "/en", permanent: false }];
+          return [
+            { source: "/", destination: "/en", permanent: false },
+            // the ONCF internship is now the Experience page
+            { source: "/:lang(en|fr)/projects/gsm-r-oncf", destination: "/:lang/experience", permanent: true },
+          ];
         },
         async headers() {
           return [

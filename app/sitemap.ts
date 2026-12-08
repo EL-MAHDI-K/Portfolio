@@ -1,14 +1,12 @@
 import type { MetadataRoute } from "next";
 import { locales } from "@/lib/i18n";
 import { siteUrl } from "@/lib/site";
-import { projects } from "@/content/projects";
+import { PAGES } from "@/lib/pages";
 
 export const dynamic = "force-static";
 
-const pages = ["", "/about", "/experience", "/projects", "/skills", "/education", "/contact", ...projects.map((p) => `/projects/${p.slug}`)];
-
 export default function sitemap(): MetadataRoute.Sitemap {
-  return pages.flatMap((path) =>
+  return PAGES.flatMap(({ path }) =>
     locales.map((lang) => ({
       url: `${siteUrl}/${lang}${path}`,
       changeFrequency: "monthly" as const,
